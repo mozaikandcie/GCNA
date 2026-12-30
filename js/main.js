@@ -207,7 +207,7 @@
 
   /* ---------- Calendrier / partage ---------- */
   function fmt(d) {
-    return d.toISOString().replace(/[-:]|\.\d{3}/g, '');   // UTC : 20261219T100000Z
+    return d.toISOString().replace(/[-:]|\.\d{3}/g, '');   // UTC : 20271218T100000Z
   }
   var EVENT = {
     title: "Le Grand Chanté Nwèl d'Ambyans",
@@ -224,7 +224,7 @@
   }
   function icsFile() {
     var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GCNA//FR', 'BEGIN:VEVENT',
-      'UID:gcna-2026@ambyans', 'DTSTAMP:' + fmt(new Date()),
+      'UID:gcna-' + CFG.start.getFullYear() + '@ambyans', 'DTSTAMP:' + fmt(new Date()),
       'DTSTART:' + fmt(CFG.start), 'DTEND:' + fmt(CFG.end),
       'SUMMARY:' + EVENT.title.replace(/,/g, '\\,'),
       'LOCATION:' + EVENT.place.replace(/,/g, '\\,'),
@@ -239,7 +239,8 @@
   }
   function share() {
     var url = CFG.shareUrl || location.href;
-    var data = { title: EVENT.title, text: 'Samedi 19 décembre 2026 — ' + EVENT.desc, url: url };
+    var day = CFG.start.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' });
+    var data = { title: EVENT.title, text: day.charAt(0).toUpperCase() + day.slice(1) + ' — ' + EVENT.desc, url: url };
     if (navigator.share) { navigator.share(data).catch(function () {}); return; }
     var ok = function () { setIf('shared', true); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, ok);

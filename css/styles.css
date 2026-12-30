@@ -162,3 +162,7 @@ html.has-preload #preloader{display:flex}
   html:not(.motion-on) #preloader::before{animation:none;opacity:.6}
   html:not(.motion-on) #preloader,html:not(.motion-on) #preloader.pl-out{transition-duration:.01s}
 }
+
+/* Mode du site (js/config.js → attribut data-mode sur <html>) */
+html[data-mode="apres"] .only-avant,
+html:not([data-mode="apres"]) .only-apres{display:none!important}

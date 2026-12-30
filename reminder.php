@@ -27,8 +27,8 @@ if ($email === '' || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE
 // Empêche l'injection d'en-têtes
 if (preg_match('/[\r\n]/', $email)) fail(422);
 
-$subject = "Demande de rappel — Grand Chanté Nwèl d'Ambyans";
-$body = "Demande de rappel par e-mail (consentement donné sur le site) :\r\n" . $email . "\r\n";
+$subject = "Demande de rappel 2027 — Grand Chanté Nwèl d'Ambyans";
+$body = "Demande de rappel par e-mail pour l'édition 2027 (consentement donné sur le site : ouverture des inscriptions + rappel avant l'événement) :\r\n" . $email . "\r\n";
 $headers = "From: GCNA <contact@gcna.fr>\r\nReply-To: " . $email . "\r\nContent-Type: text/plain; charset=utf-8\r\n";
 
 if (@mail('contact@gcna.fr', '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers)) {
